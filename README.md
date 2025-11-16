@@ -1,50 +1,136 @@
-# Welcome to your Expo app 👋
+# TODO Uygulaması
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Siyah-beyaz tema ile tasarlanmış, minimal ve kullanıcı dostu bir TODO yönetim uygulaması.
 
-## Get started
+## 🎯 Özellikler
 
-1. Install dependencies
+- ✅ Todo oluşturma, düzenleme ve silme
+- ✅ Todo'ları tamamlandı olarak işaretleme
+- ✅ Aktif ve tamamlanmış todo'ları ayrı tab'lerde görüntüleme
+- ✅ Todo detay sayfası
+- ✅ Siyah-beyaz minimalist tasarım
+- ✅ Tarih ve zaman bilgisi
+- ✅ TypeScript desteği
 
-   ```bash
-   npm install
-   ```
+## 📱 Ekranlar
 
-2. Start the app
+### Yapılacaklar (Todo List)
+- Aktif (tamamlanmamış) todo'ların listesi
+- Her todo için checkbox, başlık ve oluşturulma tarihi
+- Floating action button ile yeni todo ekleme
+- Todo'ya tıklayarak detay sayfasına gitme
 
-   ```bash
-   npx expo start
-   ```
+### Geçmiş (History)
+- Tamamlanmış todo'ların listesi
+- Tamamlanma tarihi bilgisi
+- Read-only mod (sadece görüntüleme)
 
-In the output, you'll find options to open the app in a
+### Todo Detay
+- Todo'nun tüm bilgileri
+- Düzenleme özelliği
+- Silme özelliği
+- Tamamlanma durumunu değiştirme
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## 🚀 Kurulum
 
 ```bash
-npm run reset-project
+# Bağımlılıkları yükle
+npm install
+
+# Development server'ı başlat
+npx expo start
+
+# iOS simulator'da çalıştır
+npx expo start --ios
+
+# Android emulator'da çalıştır
+npx expo start --android
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🏗️ Teknoloji Stack'i
 
-## Learn more
+- **Framework**: React Native (Expo)
+- **Language**: TypeScript
+- **Navigation**: Expo Router
+- **State Management**: React Context API
+- **Icons**: Expo Vector Icons (Ionicons)
 
-To learn more about developing your project with Expo, look at the following resources:
+## 📁 Proje Yapısı
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```
+todo-app/
+├── app/                      # Screens (Expo Router)
+│   ├── _layout.tsx          # Root layout with TodoProvider
+│   ├── (tabs)/              # Tab navigation
+│   │   ├── _layout.tsx      # Tab layout
+│   │   ├── index.tsx        # Todo List Screen
+│   │   └── history.tsx      # History Screen
+│   └── todo/
+│       └── [id].tsx         # Todo Detail Screen
+├── components/              # Reusable components
+│   ├── TodoItem.tsx         # Todo list item
+│   ├── TodoForm.tsx         # Todo create/edit form
+│   ├── TodoFormModal.tsx    # Modal wrapper for form
+│   ├── AddTodoButton.tsx    # Floating action button
+│   ├── EmptyState.tsx       # Empty state placeholder
+│   └── ui/
+│       └── Checkbox.tsx     # Custom checkbox
+├── contexts/                # Context providers
+│   └── TodoContext.tsx      # Todo state management
+├── constants/               # Theme and styles
+│   ├── theme.ts
+│   └── styles.ts
+├── types/                   # TypeScript types
+│   └── todo.ts
+├── utils/                   # Utility functions
+│   └── helpers.ts
+└── docs/                    # RFC documents
+    ├── README.md
+    ├── RFC-001-project-overview.md
+    ├── RFC-002-component-architecture.md
+    ├── RFC-003-state-management.md
+    └── RFC-004-navigation-structure.md
+```
 
-## Join the community
+## 🎨 Tasarım Sistemi
 
-Join our community of developers creating universal apps.
+### Renk Paleti
+- Background: `#FFFFFF`
+- Text: `#000000`
+- Text Light: `#666666`
+- Border: `#E0E0E0`
+- Accent: `#333333`
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Typography
+- Title: 24px, Bold
+- Subtitle: 18px, Semibold
+- Body: 16px, Regular
+- Caption: 12px, Regular
+
+## 📝 RFC Dokümanları
+
+Projenin detaylı planlama ve tasarım dokümanları `docs/` klasöründe bulunmaktadır:
+
+- **RFC-001**: Proje Genel Bakış
+- **RFC-002**: Komponent Mimarisi
+- **RFC-003**: State Yönetimi
+- **RFC-004**: Navigasyon Yapısı
+
+## ⚠️ Notlar
+
+- Bu uygulama AsyncStorage veya backend API kullanmaz
+- Tüm veriler in-memory tutulur
+- Uygulama yeniden başlatıldığında veriler sıfırlanır
+- Development için örnek veriler TodoContext'te tanımlıdır
+
+## 🧪 Development
+
+Uygulama geliştirme modunda örnek verilerle başlar. Production için `contexts/TodoContext.tsx` dosyasındaki `INITIAL_TODOS` array'ini boş bir array olarak değiştirin.
+
+## 📄 Lisans
+
+Bu proje eğitim amaçlı geliştirilmiştir.
+
+
+
+

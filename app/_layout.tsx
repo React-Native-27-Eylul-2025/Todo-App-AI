@@ -1,19 +1,32 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { Colors } from '@/constants/styles';
+import { TodoProvider } from '@/contexts/TodoContext';
 import { Stack } from 'expo-router';
-import 'react-native-reanimated';
-
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name='index' options={{title: "Home"}} />
-        <Stack.Screen name="[user]" />
+    <TodoProvider>
+      <Stack
+        screenOptions={{
+          headerStyle: {
+            backgroundColor: Colors.background,
+          },
+          headerTintColor: Colors.text,
+          headerTitleStyle: {
+            fontWeight: '600',
+          },
+          contentStyle: {
+            backgroundColor: Colors.background,
+          },
+        }}
+      >
+        <Stack.Screen name="(tabs)" options={{ headerShown: false, title: "Yapılacaklar" }} />
+        <Stack.Screen 
+          name="todo/[id]"
+          options={{ 
+            title: 'Todo Detayı',
+          }}
+        />
       </Stack>
-    </ThemeProvider>
+    </TodoProvider>
   );
 }
